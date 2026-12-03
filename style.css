@@ -115,7 +115,7 @@ html:not(.motion) .hint{display:none}
 #meaning .final em{color:var(--gold)}
 html.motion #meaning .stage{height:100svh;padding:0;display:block;position:relative;overflow:hidden}
 html.motion #meaning .lines{position:absolute;left:0;right:0;top:calc(72px + env(safe-area-inset-top));padding:0 var(--pad);z-index:2}
-html.motion #meaning .window{position:absolute;inset:0;max-width:none;border-radius:0;clip-path:ellipse(30% 5% at 50% 82%)}
+html.motion #meaning .window{position:absolute;inset:0;max-width:none;border-radius:0;clip-path:ellipse(32% 5% at 50% 58%)}
 html.motion #meaning .window video{height:100%;aspect-ratio:auto}
 html.motion #meaning .window::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,20,12,.7),rgba(30,20,12,.15) 55%,transparent);opacity:var(--scrim,0)}
 html.motion #meaning .final{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(13svh + var(--abar));color:#FBF4EA;z-index:3}

@@ -148,7 +148,7 @@
       const win = st.querySelector('.window'), vid = win.querySelector('video'), fin = st.querySelector('.final');
       gsap.set(words, { opacity: .14 });
       gsap.set(fin, { opacity: 0, y: 30 });
-      gsap.set(win, { clipPath: phone ? 'ellipse(30% 4.6% at 50% 84%)' : 'ellipse(16% 6% at 50% 80%)', '--scrim': 0 });
+      gsap.set(win, { clipPath: phone ? 'ellipse(32% 5% at 50% 58%)' : 'ellipse(17% 6.5% at 50% 60%)', '--scrim': 0 });
       gsap.set(vid, { scale: 1.5 });
       gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=260%', pin: true, scrub: .8 } })
         .from(art, { y: 30, opacity: 0, duration: .5 })
