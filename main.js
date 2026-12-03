@@ -12,12 +12,18 @@
     const p = fmt.formatToParts(new Date());
     const t = +p.find(x => x.type === 'hour').value * 60 + +p.find(x => x.type === 'minute').value;
     const open = t >= 480 && t < 1260;
-    const txt = open ? 'Open now · until 21:00' : t < 480 ? 'Closed now · opens at 08:00' : 'Closed now · opens tomorrow at 08:00';
+    const L = { en: ['Open now · until 21:00', 'Closed now · opens at 08:00', 'Closed now · opens tomorrow at 08:00'],
+                ru: ['Открыто · до 21:00', 'Закрыто · откроемся в 08:00', 'Закрыто · откроемся завтра в 08:00'],
+                ro: ['Deschis · până la 21:00', 'Închis · deschidem la 08:00', 'Închis · deschidem mâine la 08:00'] }[window.SIN_LANG || 'en'];
+    const txt = open ? L[0] : t < 480 ? L[1] : L[2];
     d.querySelectorAll('[data-status]').forEach(el => { el.textContent = txt; el.classList.toggle('open', open); });
   }
   status(); setInterval(status, 60000);
-  d.querySelectorAll('[data-hint]').forEach(h => h.textContent = fine ? 'Move the light over the rolls' : 'Touch to move the light');
-  d.querySelectorAll('[data-swipe]').forEach(h => h.textContent = fine ? 'Drag sideways or keep scrolling →' : 'Swipe →');
+  const H = { en: ['Move the light over the rolls', 'Touch to move the light', 'Drag sideways or keep scrolling →', 'Swipe →'],
+              ru: ['Поводите светом по булочкам', 'Коснитесь, чтобы подвинуть свет', 'Тяните вбок или листайте дальше →', 'Листайте вбок →'],
+              ro: ['Plimbă lumina peste rulouri', 'Atinge ca să muți lumina', 'Trage în lateral sau derulează →', 'Glisează →'] }[window.SIN_LANG || 'en'];
+  d.querySelectorAll('[data-hint]').forEach(h => h.textContent = fine ? H[0] : H[1]);
+  d.querySelectorAll('[data-swipe]').forEach(h => h.textContent = fine ? H[2] : H[3]);
 
   /* ---------- menu tabs (work without GSAP) ---------- */
   const tabs = [...d.querySelectorAll('.tabs [role=tab]')];
