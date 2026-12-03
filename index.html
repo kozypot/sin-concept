@@ -16,8 +16,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="img/h-oven.webp">
 <link rel="stylesheet" href="style.css?v=9">
-<script>(function(h){var q=(location.search.match(/[?&]lang=(ru|ro|en)/)||[])[1],v,n=navigator.language||'';try{v=localStorage.getItem('sinLang')}catch(e){}
-h.lang=q||v||(/^(ro|mo)/i.test(n)?'ro':'ru');if(q)try{localStorage.setItem('sinLang',q)}catch(e){}})(document.documentElement);</script>
+<script>(function(h){var q=(location.search.match(/[?&]lang=(ru|ro|en)/)||[])[1],v,a;try{v=localStorage.getItem('sinLang')}catch(e){}
+var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+for(var i=0;i<L.length&&!a;i++){var c=String(L[i]).slice(0,2).toLowerCase();a=c=='ru'?'ru':(c=='ro'||c=='mo')?'ro':c=='en'?'en':''}
+h.lang=q||v||a||'ru';})(document.documentElement);</script>
 <script>(function(h){h.classList.add('js');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 h.classList.add('motion');
