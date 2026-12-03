@@ -47,7 +47,8 @@ h1 em,h2 em,h3 em{color:var(--gold)}
 /* ---------- SIN logo: their artwork split into halo + letters (plain PNGs, pre-tinted) ---------- */
 .logo{display:block;position:relative;aspect-ratio:421/240;text-decoration:none}
 .logo img{position:absolute;left:0;width:100%;height:auto;max-width:none}
-.logo .lh{top:0}
+.logo .lh{position:absolute;left:0;top:0;width:100%;height:21.25%;overflow:visible}
+.logo .lh ellipse{fill:none;stroke:var(--gold);stroke-width:5.2}
 .logo .lw{top:21.67%}
 .logo .lw-c{display:none}
 .top.dark .logo .lw{display:none}
@@ -60,8 +61,7 @@ html.motion #intro{display:grid;position:fixed;inset:0;z-index:50;place-items:ce
 html.seen #intro{display:none!important}
 @keyframes introSafety{to{opacity:0;visibility:hidden}}
 #intro .ibg{position:absolute;inset:0;background:var(--cream)}
-#intro .glow{position:absolute;left:50%;top:50%;width:min(120vmax,1500px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(232,186,120,.42),rgba(232,186,120,.12) 45%,rgba(246,239,228,0) 72%);transform:scale(0);opacity:0}
+#intro .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(232,186,120,.42) 0,rgba(232,186,120,.14) 32vmax,rgba(246,239,228,0) 62vmax);opacity:0}
 #intro .logo{width:min(62vw,420px);transform-origin:0 0}
 
 /* ---------- header ---------- */

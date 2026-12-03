@@ -107,10 +107,9 @@
     lenis && lenis.stop(); scrollTo(0, 0);
     const big = el.querySelector('.logo'), small = d.querySelector('.top .logo'), glow = el.querySelector('.glow');
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.to(glow, { opacity: 1, scale: .12, duration: .5, ease: 'power2.out' }, .15)
-      .to(glow, { scale: 1, duration: 1.5, ease: 'power2.inOut' }, .5)
+    tl.to(glow, { opacity: 1, duration: 1.6, ease: 'power2.inOut' }, .15)
       .fromTo(big.querySelector('.lw'), { opacity: 0, y: 14, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: 1.4, ease: 'power2.out', clearProps: 'transform' }, .55)
-      .fromTo(big.querySelector('.lh'), { yPercent: -160, opacity: 0, scaleX: .6 }, { yPercent: 0, opacity: 1, scaleX: 1, duration: 1.1 }, 1.45)
+      .fromTo(big.querySelector('.lh'), { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, clearProps: 'transform,opacity' }, 1.45)
       .add(() => {
         const a = big.getBoundingClientRect(), b = small.getBoundingClientRect();
         gsap.to(big, { x: b.left - a.left, y: b.top - a.top, scale: b.width / a.width, duration: 1, ease: 'power3.inOut' });
