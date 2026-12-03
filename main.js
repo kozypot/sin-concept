@@ -17,6 +17,7 @@
   }
   status(); setInterval(status, 60000);
   d.querySelectorAll('[data-hint]').forEach(h => h.textContent = fine ? 'Move the light over the rolls' : 'Touch to move the light');
+  d.querySelectorAll('[data-swipe]').forEach(h => h.textContent = fine ? 'Drag sideways or keep scrolling →' : 'Swipe sideways or keep scrolling →');
 
   /* ---------- menu tabs (work without GSAP) ---------- */
   const tabs = [...d.querySelectorAll('.tabs [role=tab]')];
@@ -108,8 +109,8 @@
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.to(glow, { opacity: 1, scale: .12, duration: .5, ease: 'power2.out' }, .15)
       .to(glow, { scale: 1, duration: 1.5, ease: 'power2.inOut' }, .5)
-      .fromTo(big.querySelector('.lw'), { opacity: 0, clipPath: 'inset(0 100% 0 0)', filter: 'blur(6px)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', filter: 'blur(0px)', duration: 1.3, ease: 'power2.inOut' }, .55)
-      .fromTo(big.querySelector('.lh'), { y: '-160%', opacity: 0, scaleX: .6 }, { y: '0%', opacity: 1, scaleX: 1, duration: 1.1 }, 1.45)
+      .fromTo(big.querySelector('.lw'), { opacity: 0, y: 14, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: 1.4, ease: 'power2.out', clearProps: 'transform' }, .55)
+      .fromTo(big.querySelector('.lh'), { yPercent: -160, opacity: 0, scaleX: .6 }, { yPercent: 0, opacity: 1, scaleX: 1, duration: 1.1 }, 1.45)
       .add(() => {
         const a = big.getBoundingClientRect(), b = small.getBoundingClientRect();
         gsap.to(big, { x: b.left - a.left, y: b.top - a.top, scale: b.width / a.width, duration: 1, ease: 'power3.inOut' });
@@ -169,6 +170,46 @@
         scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist() * (phone ? 1.1 : 1), pin: true, scrub: .6, invalidateOnRefresh: true,
           onUpdate: s => gsap.set(bar, { scaleX: s.progress }) }
       });
+      // sideways too: swipe on phones, drag or trackpad on desktop; release glides and settles on the nearest pastry
+      {
+        const stt = walk.scrollTrigger, ac = new AbortController(), sig = { signal: ac.signal };
+        const ratio = () => (stt.end - stt.start) / Math.max(1, dist());
+        const cur = () => lenis ? lenis.scroll : scrollY;
+        const clampY = y => Math.min(stt.end - 2, Math.max(stt.start + 2, y));
+        const go = (y, smooth) => { y = clampY(y); if (lenis) lenis.scrollTo(y, smooth ? { duration: .9 } : { immediate: true, force: true }); else scrollTo({ top: y, behavior: smooth ? 'smooth' : 'instant' }); };
+        const rooms = [...track.querySelectorAll('.room')];
+        const nearest = y => {
+          let best = y, bd = 1e9;
+          for (const r of rooms) {
+            const p = Math.min(1, Math.max(0, (r.offsetLeft + r.offsetWidth / 2 - innerWidth / 2) / Math.max(1, dist())));
+            const ty = stt.start + p * (stt.end - stt.start);
+            if (Math.abs(ty - y) < bd) { bd = Math.abs(ty - y); best = ty; }
+          }
+          return best;
+        };
+        let sx = 0, sy = 0, lx = 0, lt = 0, v = 0, mode = 0;
+        const down = (x, y) => { sx = lx = x; sy = y; lt = performance.now(); v = 0; mode = 0; };
+        const move = (x, y) => {
+          if (mode === 0) { const dx = Math.abs(x - sx), dy = Math.abs(y - sy); if (dx < 7 && dy < 7) return; mode = dx > dy * 1.15 ? 1 : 2; if (mode === 1) track.classList.add('dragging'); }
+          if (mode !== 1) return;
+          const now = performance.now(), dd = x - lx;
+          v = .75 * (dd / Math.max(1, now - lt)) + .25 * v; lx = x; lt = now;
+          go(cur() - dd * ratio(), false);
+        };
+        const up = () => {
+          if (mode === 1) { if (performance.now() - lt > 90) v = 0; go(nearest(cur() - v * 320 * ratio()), true); }
+          mode = 0; track.classList.remove('dragging');
+        };
+        sec.addEventListener('touchstart', e => { const t = e.touches[0]; down(t.clientX, t.clientY); }, { passive: true, ...sig });
+        sec.addEventListener('touchmove', e => { const t = e.touches[0]; move(t.clientX, t.clientY); }, { passive: true, ...sig });
+        sec.addEventListener('touchend', up, { passive: true, ...sig });
+        sec.addEventListener('touchcancel', up, { passive: true, ...sig });
+        track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down(e.clientX, e.clientY);
+          const mv = ev => move(ev.clientX, ev.clientY), fin = () => { removeEventListener('pointermove', mv); up(); };
+          addEventListener('pointermove', mv); addEventListener('pointerup', fin, { once: true }); }, sig);
+        sec.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2) { e.preventDefault(); go(cur() + e.deltaX * ratio(), false); } }, { passive: false, ...sig });
+        ctx.add(() => () => ac.abort());
+      }
       sec.querySelectorAll('figure.room').forEach(f => {
         gsap.from(f.querySelector('figcaption'), { opacity: 0, y: 22, ease: 'power2.out',
           scrollTrigger: { trigger: f, containerAnimation: walk, start: 'left 85%', end: 'left 50%', scrub: true } });

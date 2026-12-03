@@ -18,6 +18,7 @@ body{background:var(--cream);color:var(--ink);font:400 17px/1.55 var(--serif);fo
 img,video{display:block;max-width:100%;height:auto}
 video{background:#E9DFD0}
 a{color:inherit}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 h1,h2,h3{font-weight:400;text-wrap:balance}
 p{text-wrap:pretty}
 em,i{font-style:italic}
@@ -34,13 +35,24 @@ h1 em,h2 em,h3 em{color:var(--gold)}
 .hl:hover::after{transform:scaleX(.35)}
 .hl:last-child{margin-right:0}
 
-/* ---------- SIN logo: their artwork as two masks (halo + letters) so it takes any colour ---------- */
-.logo{display:block;position:relative;aspect-ratio:421/240;color:var(--ink);text-decoration:none}
-.logo .lh,.logo .lw{position:absolute;left:0;right:0;background:currentColor;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.logo .lh{top:0;height:21.25%;-webkit-mask-image:url(img/logo-halo.png);mask-image:url(img/logo-halo.png)}
-.logo .lw{top:21.67%;bottom:0;-webkit-mask-image:url(img/logo-word.png);mask-image:url(img/logo-word.png)}
+
+/* the one filled button on the page: straight to the menu */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;padding:0 30px;background:var(--ink);color:var(--cream);font:500 16px/1 var(--sans);letter-spacing:.05em;text-decoration:none;border-radius:14px;transition:background .35s var(--ease),transform .2s}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .35s var(--ease)}
+.btn:hover{background:#2A1E16}.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:scale(.98)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+@media (max-width:860px){.hero-cta .btn{flex:1 1 100%;min-height:60px;font-size:17px}.hero-cta .hl{margin:0 auto}}
+
+/* ---------- SIN logo: their artwork split into halo + letters (plain PNGs, pre-tinted) ---------- */
+.logo{display:block;position:relative;aspect-ratio:421/240;text-decoration:none}
+.logo img{position:absolute;left:0;width:100%;height:auto;max-width:none}
+.logo .lh{top:0}
+.logo .lw{top:21.67%}
+.logo .lw-c{display:none}
+.top.dark .logo .lw{display:none}
+.top.dark .logo .lw-c{display:block}
 .logo.small{width:64px}
-.logo.small .lh{color:var(--gold);background:var(--gold)}
 
 /* ---------- intro ---------- */
 #intro{display:none}
@@ -51,7 +63,6 @@ html.seen #intro{display:none!important}
 #intro .glow{position:absolute;left:50%;top:50%;width:min(120vmax,1500px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(232,186,120,.42),rgba(232,186,120,.12) 45%,rgba(246,239,228,0) 72%);transform:scale(0);opacity:0}
 #intro .logo{width:min(62vw,420px);transform-origin:0 0}
-#intro .logo .lh{background:var(--gold)}
 
 /* ---------- header ---------- */
 .top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
@@ -81,13 +92,14 @@ html:not(.motion) .lightbox::after{display:none}
 .sf .d ellipse{fill:none;stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke}
 
 /* ---------- 1. hero (phone first) ---------- */
-#hero{padding:calc(78px + env(safe-area-inset-top)) var(--pad) 36px;display:grid;gap:22px}
+#hero{padding:calc(76px + env(safe-area-inset-top)) var(--pad) 32px;display:grid;gap:16px}
 .hpic{margin:0}
-.hpic .lightbox{height:min(58svh,560px)}
+.hpic .lightbox{height:min(44svh,520px)}
 .hpic figcaption{margin-top:10px;font-size:12px;color:var(--ink2)}
 .hint{color:var(--gold)}
 html:not(.motion) .hint{display:none}
-#hero h1{font-size:clamp(40px,11vw,108px);line-height:.98;letter-spacing:-.01em;margin-bottom:20px}
+#hero h1{font-size:clamp(36px,10.4vw,108px);line-height:.98;letter-spacing:-.01em;margin-bottom:18px}
+#hero .kicker{margin-bottom:10px}
 #hero h1 .ln{display:block}
 .status{font-size:13px;margin-top:16px;display:flex;align-items:center;gap:10px;color:var(--ink2)}
 .status::before{content:"";width:18px;height:6px;border:1px solid var(--gold);border-radius:50%;flex:none}
@@ -112,6 +124,10 @@ html.motion #meaning .final em{color:#F1D3A4}
 
 /* ---------- 3. pastry walk ---------- */
 #pastry .gwrap{position:relative;overflow:hidden}
+html.motion #pastry{touch-action:pan-y}
+html.motion.fine #pastry .track{cursor:grab}
+html.motion.fine #pastry .track.dragging{cursor:grabbing}
+#pastry img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pastry .track{display:flex;align-items:center;gap:28px;padding:90px var(--pad) 70px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #pastry .track::-webkit-scrollbar{display:none}
 .room{flex:none;scroll-snap-align:center;margin:0}
