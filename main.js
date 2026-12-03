@@ -24,6 +24,8 @@
               ro: ['Plimbă lumina peste rulouri', 'Atinge ca să muți lumina', 'Trage în lateral sau derulează →', 'Glisează →'] }[window.SIN_LANG || 'en'];
   d.querySelectorAll('[data-hint]').forEach(h => h.textContent = fine ? H[0] : H[1]);
   d.querySelectorAll('[data-swipe]').forEach(h => h.textContent = fine ? H[2] : H[3]);
+  const CUE = { en: 'Scroll', ru: 'Листайте', ro: 'Derulează' }[window.SIN_LANG || 'en'];
+  d.querySelectorAll('[data-cue]').forEach(c => c.textContent = CUE);
 
   /* ---------- menu tabs (work without GSAP) ---------- */
   const tabs = [...d.querySelectorAll('.tabs [role=tab]')];
@@ -162,6 +164,7 @@
         .to(win, { clipPath: 'ellipse(95% 95% at 50% 50%)', duration: 2.2, ease: 'power2.inOut' }, '<')
         .to(vid, { scale: 1, duration: 2.2, ease: 'power2.inOut' }, '<')
         .to(win, { '--scrim': 1, duration: .8 }, '-=.7')
+        .to(st.querySelector('.scue'), { opacity: 0, duration: .4 }, '<-=.9')
         .to(fin, { opacity: 1, y: 0, duration: .8 })
         .to({}, { duration: .6 });
     }
@@ -234,7 +237,8 @@
       const sec = d.getElementById('morning'), hh = sec.querySelector('[data-hh]'), mn = sec.querySelector('[data-mm]');
       const night = sec.querySelector('.night'), sun = sec.querySelector('.sun'), open = sec.querySelector('.open'), pic = sec.querySelector('.mpic video');
       const clock = { m: 330 };
-      const draw = () => { const m = Math.round(clock.m); hh.textContent = String(Math.floor(m / 60)).padStart(2, '0'); mn.textContent = String(m % 60).padStart(2, '0'); };
+      const cbar = sec.querySelector('.cbar i'), cue = sec.querySelector('.scue');
+      const draw = () => { const m = Math.round(clock.m); hh.textContent = String(Math.floor(m / 60)).padStart(2, '0'); mn.textContent = String(m % 60).padStart(2, '0'); cbar.style.transform = 'scaleX(' + ((clock.m - 330) / 150).toFixed(3) + ')'; };
       draw();
       gsap.set(night, { opacity: .88 }); gsap.set(sun, { opacity: 0 }); gsap.set(open, { opacity: 0, y: 16 }); gsap.set(pic, { scale: 1.08 });
       gsap.set(sec, { backgroundColor: '#0E1220', color: '#EFE6D8' });
@@ -247,6 +251,7 @@
         .to(pic, { scale: 1, duration: 3, ease: 'none' }, 0)
         .to(sec, { backgroundColor: '#F6EFE4', color: '#3A2A20', duration: 1.4, ease: 'power1.inOut' }, 1.7)
         .to(open, { opacity: 1, y: 0, duration: .6 }, 2.6)
+        .to(cue, { opacity: 0, duration: .3 }, 2.7)
         .to({}, { duration: .5 });
       ctx.add(() => () => { top.classList.remove('dark'); clock.m = 480; draw(); });
     }

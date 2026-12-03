@@ -134,6 +134,16 @@ html.motion #meaning .final{position:absolute;left:var(--pad);right:var(--pad);b
 html.motion #meaning .final em{color:#F1D3A4}
 .word-s{display:inline-block;white-space:pre}
 
+/* scroll cue for the two pinned scenes */
+.scue{position:absolute;left:0;right:0;bottom:calc(var(--abar) + 14px);margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.92;pointer-events:none;z-index:4}
+.scue svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;animation:cueNudge 1.4s ease-in-out infinite alternate}
+@keyframes cueNudge{to{transform:translateY(6px)}}
+html:not(.motion) .scue{display:none}
+@media (prefers-reduced-motion:reduce){.scue svg{animation:none}}
+#morning .cbar{display:block;position:relative;width:min(220px,62%);height:2px;margin:2px 0 18px;background:rgba(184,146,90,.25);overflow:hidden;border-radius:2px}
+#morning .cbar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(1)}
+html:not(.motion) #morning .cbar{display:none}
+
 /* ---------- 3. pastry walk ---------- */
 #pastry .gwrap{position:relative;overflow:hidden}
 html.motion.fine #pastry .track{cursor:grab}

@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="img/h-oven.webp">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script>(function(h){var q=(location.search.match(/[?&]lang=(ru|ro|en)/)||[])[1],v,n=navigator.language||'';try{v=localStorage.getItem('sinLang')}catch(e){}
 h.lang=q||v||(/^ru/i.test(n)?'ru':/^(ro|mo)/i.test(n)?'ro':'en');if(q)try{localStorage.setItem('sinLang',q)}catch(e){}})(document.documentElement);</script>
 <script>(function(h){h.classList.add('js');
@@ -71,6 +71,7 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
       <p class="l">Sin, as in a sweet temptation.</p>
     </div>
     <div class="window"><video data-src="video/monkey.mp4" poster="video/monkey.webp" muted loop playsinline preload="none" aria-label="Hands tearing open a Monkey Bread Bueno"></video></div>
+    <p class="scue" aria-hidden="true"><span data-cue>Scroll</span><svg viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg></p>
     <p class="final">Sin, as in <em>cinnamon.</em></p>
   </div>
 </section>
@@ -120,10 +121,12 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
     <div class="mpic"><video data-src="video/morning.mp4" poster="video/morning.webp" muted loop playsinline preload="none" aria-label="Pastry chefs glazing pastries and filling them with blueberries"></video><div class="night"></div><div class="sun"></div></div>
     <div class="mtext">
       <p class="clock" aria-hidden="true"><span data-hh>08</span>:<span data-mm>00</span></p>
+      <span class="cbar" aria-hidden="true"><i></i></span>
       <h2>While the city sleeps,<br><em>the dough is already rising.</em></h2>
       <p class="sub">Our pastry chefs come in at 6:30.</p>
       <p class="open">Doors open at 08:00</p>
     </div>
+    <p class="scue" aria-hidden="true"><span data-cue>Scroll</span><svg viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg></p>
   </div>
 </section>
 
@@ -249,6 +252,6 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-<script src="main.js?v=7" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>
