@@ -17,7 +17,7 @@
   }
   status(); setInterval(status, 60000);
   d.querySelectorAll('[data-hint]').forEach(h => h.textContent = fine ? 'Move the light over the rolls' : 'Touch to move the light');
-  d.querySelectorAll('[data-swipe]').forEach(h => h.textContent = fine ? 'Drag sideways or keep scrolling →' : 'Swipe sideways or keep scrolling →');
+  d.querySelectorAll('[data-swipe]').forEach(h => h.textContent = fine ? 'Drag sideways or keep scrolling →' : 'Swipe →');
 
   /* ---------- menu tabs (work without GSAP) ---------- */
   const tabs = [...d.querySelectorAll('.tabs [role=tab]')];
@@ -149,7 +149,7 @@
       gsap.set(fin, { opacity: 0, y: 30 });
       gsap.set(win, { clipPath: phone ? 'ellipse(32% 5% at 50% 58%)' : 'ellipse(17% 6.5% at 50% 60%)', '--scrim': 0 });
       gsap.set(vid, { scale: 1.5 });
-      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=260%', pin: true, scrub: .8 } })
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: phone ? '+=150%' : '+=240%', pin: true, scrub: .8 } })
         .from(art, { y: 30, opacity: 0, duration: .5 })
         .to(words, { opacity: 1, stagger: .12, duration: .45, ease: 'none' })
         .to(lines, { y: -60, opacity: 0, duration: 1 }, '+=.5')
@@ -160,13 +160,19 @@
         .to({}, { duration: .6 });
     }
 
-    // 3. Pastry: vertical scroll walks sideways along the counter
-    {
+    // 3. Pastry. Phones: a native swipe row (what people expect). Wide screens: vertical scroll walks sideways.
+    if (phone) {
+      const track = d.querySelector('#pastry .track'), bar = d.querySelector('#pastry .gbar i');
+      const upd = () => gsap.set(bar, { scaleX: track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth) });
+      track.addEventListener('scroll', upd, { passive: true }); upd();
+      gsap.from('#pastry figure.room', { opacity: 0, x: 40, stagger: .08, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '#pastry', start: 'top 75%' } });
+      ctx.add(() => () => track.removeEventListener('scroll', upd));
+    } else {
       const sec = d.getElementById('pastry'), track = sec.querySelector('.track'), bar = sec.querySelector('.gbar i');
       const dist = () => Math.max(0, track.scrollWidth - innerWidth);
       const walk = gsap.to(track, {
         x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist() * (phone ? 1.1 : 1), pin: true, scrub: .6, invalidateOnRefresh: true,
+        scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true,
           onUpdate: s => gsap.set(bar, { scaleX: s.progress }) }
       });
       // sideways too: swipe on phones, drag or trackpad on desktop; release glides and settles on the nearest pastry
@@ -226,7 +232,7 @@
       draw();
       gsap.set(night, { opacity: .88 }); gsap.set(sun, { opacity: 0 }); gsap.set(open, { opacity: 0, y: 16 }); gsap.set(pic, { scale: 1.08 });
       gsap.set(sec, { backgroundColor: '#0E1220', color: '#EFE6D8' });
-      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=220%', pin: true, scrub: .8,
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: phone ? '+=150%' : '+=220%', pin: true, scrub: .8,
           onToggle: s => top.classList.toggle('dark', s.isActive && s.progress < .6),
           onUpdate: s => top.classList.toggle('dark', s.isActive && s.progress < .6) } })
         .to(clock, { m: 480, duration: 3, ease: 'none', onUpdate: draw })
@@ -239,16 +245,20 @@
       ctx.add(() => () => { top.classList.remove('dark'); clock.m = 480; draw(); });
     }
 
-    // 5. Coffee: walk up to the counter while the text slides in
-    {
+    // 5. Coffee. Phones: no pin, the clip just eases in as it passes. Wide: walk up to the counter, text slides in.
+    if (phone) {
+      const sec = d.getElementById('coffee');
+      gsap.fromTo(sec.querySelector('.cpic video'), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: sec.querySelector('.cpic'), start: 'top bottom', end: 'bottom 40%', scrub: .6 } });
+      gsap.from(sec.querySelectorAll('.ctext > *'), { opacity: 0, y: 22, stagger: .1, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: sec.querySelector('.ctext'), start: 'top 85%' } });
+    } else {
       const sec = d.getElementById('coffee'), v = sec.querySelector('.cpic video'), txt = sec.querySelector('.ctext');
       const parts = sec.querySelectorAll('.ctext > *');
-      gsap.set(txt, phone ? { yPercent: 102 } : { xPercent: -102 });
+      gsap.set(txt, { xPercent: -102 });
       gsap.set(parts, { opacity: 0, y: 22 });
       gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=200%', pin: true, scrub: .8 } })
-        .fromTo(v, { scale: 1 }, { scale: phone ? 1.14 : 1.25, duration: 3, ease: 'power1.inOut' })
-        .to(txt, phone ? { yPercent: 0, duration: 1.1, ease: 'power3.out' } : { xPercent: 0, duration: 1.1, ease: 'power3.out' }, phone ? .1 : .6)
-        .to(parts, { opacity: 1, y: 0, stagger: .25, duration: .6 }, phone ? .5 : 1.1)
+        .fromTo(v, { scale: 1 }, { scale: 1.25, duration: 3, ease: 'power1.inOut' })
+        .to(txt, { xPercent: 0, duration: 1.1, ease: 'power3.out' }, .6)
+        .to(parts, { opacity: 1, y: 0, stagger: .25, duration: .6 }, 1.1)
         .to({}, { duration: .5 });
     }
   });
