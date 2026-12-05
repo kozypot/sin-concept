@@ -155,7 +155,9 @@
       const win = st.querySelector('.window'), vid = win.querySelector('video'), fin = st.querySelector('.final');
       gsap.set(words, { opacity: .14 });
       gsap.set(fin, { opacity: 0, y: 30 });
-      gsap.set(win, { clipPath: phone ? 'ellipse(32% 5% at 50% 58%)' : 'ellipse(17% 6.5% at 50% 60%)', '--scrim': 0 });
+      // the halo window sits just under the line, whatever the screen height
+      const winY = () => { const sr = st.getBoundingClientRect(), lb = lines.getBoundingClientRect().bottom - sr.top; return Math.min(82, Math.max(52, (lb + (phone ? 64 : 80)) / st.clientHeight * 100)).toFixed(1); };
+      gsap.set(win, { clipPath: phone ? `ellipse(32% 5% at 50% ${winY()}%)` : `ellipse(17% 6.5% at 50% ${winY()}%)`, '--scrim': 0 });
       gsap.set(vid, { scale: 1.5 });
       gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: phone ? '+=150%' : '+=240%', pin: true, scrub: .8 } })
         .from(art, { y: 30, opacity: 0, duration: .5 })

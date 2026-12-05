@@ -9,13 +9,21 @@
 <meta name="format-detection" content="telephone=no">
 <title>SIN · Signature pastry &amp; specialty coffee · Chișinău (concept)</title>
 <meta name="description" content="Design concept for SIN, a pastry and specialty coffee house in Chișinău.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SIN · Авторская выпечка и specialty-кофе · Кишинёв">
+<meta property="og:description" content="Печём каждое утро. К вечеру ни крошки. Концепт сайта.">
+<meta property="og:image" content="https://kozypot.github.io/sin-concept/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..600;1,400..500&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="img/h-oven.webp">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="preload" as="image" href="img/h-oven-720.webp" media="(max-width: 860px)">
+<link rel="preload" as="image" href="img/h-oven.webp" media="(min-width: 861px)">
+<link rel="stylesheet" href="style.css?v=10">
 <script>(function(h){var q=(location.search.match(/[?&]lang=(ru|ro|en)/)||[])[1],v,a;try{v=localStorage.getItem('sinLang')}catch(e){}
 var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
 for(var i=0;i<L.length&&!a;i++){var c=String(L[i]).slice(0,2).toLowerCase();a=c=='ru'?'ru':(c=='ro'||c=='mo')?'ro':c=='en'?'en':''}
@@ -51,8 +59,8 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
 <section id="hero">
   <figure class="hpic">
     <div class="lightbox sframe" data-home=".46,.42" data-r=".62">
-      <img class="base" src="img/h-oven.webp" alt="" width="1125" height="1500">
-      <img class="lit" src="img/h-oven.webp" alt="SIN cinnamon rolls glowing on a tray" width="1125" height="1500">
+      <img class="base" src="img/h-oven.webp" srcset="img/h-oven-720.webp 720w, img/h-oven.webp 1125w" sizes="(max-width: 860px) 92vw, 640px" alt="" width="1125" height="1500">
+      <img class="lit" src="img/h-oven.webp" srcset="img/h-oven-720.webp 720w, img/h-oven.webp 1125w" sizes="(max-width: 860px) 92vw, 640px" alt="SIN cinnamon rolls glowing on a tray" width="1125" height="1500">
       <span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span>
     </div>
     <figcaption><span class="hint" data-hint>Move the light</span></figcaption>
@@ -93,15 +101,15 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
         <figcaption><b>Cinnamon Roll SIN</b><span>Soft dough, cinnamon, cream cheese</span><em>85 MDL</em></figcaption>
       </figure>
       <figure class="room">
-        <div class="lightbox sframe" data-home=".5,.42" data-r=".6"><img class="base" src="img/r-pistachio.webp" alt="" width="844" height="1500" loading="lazy"><img class="lit" src="img/r-pistachio.webp" alt="Pistachio Roll" width="844" height="1500" loading="lazy"><span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span></div>
+        <div class="lightbox sframe" data-home=".5,.42" data-r=".6"><img class="base" src="img/r-pistachio.webp" srcset="img/r-pistachio-720.webp 720w, img/r-pistachio.webp 844w" sizes="(max-width: 860px) 92vw, 640px" alt="" width="844" height="1500" loading="lazy"><img class="lit" src="img/r-pistachio.webp" srcset="img/r-pistachio-720.webp 720w, img/r-pistachio.webp 844w" sizes="(max-width: 860px) 92vw, 640px" alt="Pistachio Roll" width="844" height="1500" loading="lazy"><span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span></div>
         <figcaption><b>Pistachio Roll</b><span>Layered dough, pistachio, honey</span><em>105 MDL</em></figcaption>
       </figure>
       <figure class="room">
-        <div class="lightbox sframe" data-home=".55,.45" data-r=".6"><img class="base" src="img/r-painsuisse.webp" alt="" width="1317" height="1400" loading="lazy"><img class="lit" src="img/r-painsuisse.webp" alt="Pain Suisse with hazelnut" width="1317" height="1400" loading="lazy"><span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span></div>
+        <div class="lightbox sframe" data-home=".55,.45" data-r=".6"><img class="base" src="img/r-painsuisse.webp" srcset="img/r-painsuisse-720.webp 720w, img/r-painsuisse.webp 1317w" sizes="(max-width: 860px) 92vw, 640px" alt="" width="1317" height="1400" loading="lazy"><img class="lit" src="img/r-painsuisse.webp" srcset="img/r-painsuisse-720.webp 720w, img/r-painsuisse.webp 1317w" sizes="(max-width: 860px) 92vw, 640px" alt="Pain Suisse with hazelnut" width="1317" height="1400" loading="lazy"><span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span></div>
         <figcaption><b>Pain Suisse</b><span>Chocolate laminated dough, hazelnut</span><em>Signature</em></figcaption>
       </figure>
       <figure class="room">
-        <div class="lightbox sframe" data-home=".4,.55" data-r=".6"><img class="base" src="img/r-bow.webp" alt="" width="1400" height="1197" loading="lazy"><img class="lit" src="img/r-bow.webp" alt="Bow-shaped croissants held in two hands" width="1400" height="1197" loading="lazy"><span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span></div>
+        <div class="lightbox sframe" data-home=".4,.55" data-r=".6"><img class="base" src="img/r-bow.webp" srcset="img/r-bow-720.webp 720w, img/r-bow.webp 1400w" sizes="(max-width: 860px) 92vw, 640px" alt="" width="1400" height="1197" loading="lazy"><img class="lit" src="img/r-bow.webp" srcset="img/r-bow-720.webp 720w, img/r-bow.webp 1400w" sizes="(max-width: 860px) 92vw, 640px" alt="Bow-shaped croissants held in two hands" width="1400" height="1197" loading="lazy"><span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span></div>
         <figcaption><b>Bow Croissant</b><span>Crisp outside, crème brûlée inside</span><em>Signature</em></figcaption>
       </figure>
       <figure class="room">
@@ -109,7 +117,7 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
         <figcaption><b>Monkey Bread Bueno</b><span>Soft, airy, with notes of caramel</span><em>Signature</em></figcaption>
       </figure>
       <figure class="room">
-        <div class="lightbox sframe" data-home=".5,.45" data-r=".6"><img class="base" src="img/r-croissants.webp" alt="" width="844" height="1500" loading="lazy"><img class="lit" src="img/r-croissants.webp" alt="Almond and chocolate croissants on the counter" width="844" height="1500" loading="lazy"><span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span></div>
+        <div class="lightbox sframe" data-home=".5,.45" data-r=".6"><img class="base" src="img/r-croissants.webp" srcset="img/r-croissants-720.webp 720w, img/r-croissants.webp 844w" sizes="(max-width: 860px) 92vw, 640px" alt="" width="844" height="1500" loading="lazy"><img class="lit" src="img/r-croissants.webp" srcset="img/r-croissants-720.webp 720w, img/r-croissants.webp 844w" sizes="(max-width: 860px) 92vw, 640px" alt="Almond and chocolate croissants on the counter" width="844" height="1500" loading="lazy"><span class="sf" aria-hidden="true"><i class="a">s</i><i class="b">ı</i><i class="c">n</i><svg class="d" viewBox="0 0 120 34"><ellipse cx="60" cy="17" rx="54" ry="12"/></svg></span></div>
         <figcaption><b>Croissants</b><span>Almond and chocolate, every morning</span><em>Daily</em></figcaption>
       </figure>
     </div>
@@ -179,7 +187,15 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
       <ul class="mlist" id="m-pastry" role="tabpanel" aria-labelledby="t-pastry">
         <li><span>Cinnamon Roll SIN</span><b>85</b></li>
         <li><span>Pistachio Roll</span><b>105</b></li>
-        <li><span>Croissants &amp; viennoiserie <small>daily selection at the counter</small></span><b>·</b></li>
+        <li><span>Pain Suisse <small>chocolate laminated dough, hazelnut</small></span><b>·</b></li>
+        <li><span>Bow Croissant <small>crème brûlée inside</small></span><b>·</b></li>
+        <li><span>Monkey Bread Bueno</span><b>·</b></li>
+        <li><span>Red Velvet Cinnamon Roll</span><b>·</b></li>
+        <li><span>Croissant Ispahan</span><b>·</b></li>
+        <li><span>Banoffee Roll</span><b>·</b></li>
+        <li><span>Croissant Yuzu Meringue</span><b>·</b></li>
+        <li><span>Danish Cheesecake</span><b>·</b></li>
+        <li><span>Croissants &amp; viennoiserie <small>the counter changes every day, prices at the counter</small></span><b>·</b></li>
       </ul>
       <ul class="mlist" id="m-more" role="tabpanel" aria-labelledby="t-more">
         <li><span>Gabalong Shizuoka <small>organic Japanese green tea</small></span><b>100</b></li>
@@ -205,11 +221,11 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
   <div class="mosaic">
     <div class="col a">
       <img src="img/d-airedale.webp" alt="An Airedale terrier in a knitted scarf inside SIN" width="529" height="891" loading="lazy">
-      <img src="img/pl-table.webp" alt="An almond croissant and a cappuccino on a sage-green table outside" width="975" height="1300" loading="lazy">
+      <img src="img/pl-table.webp" srcset="img/pl-table-720.webp 720w, img/pl-table.webp 975w" sizes="(max-width: 860px) 92vw, 640px" alt="An almond croissant and a cappuccino on a sage-green table outside" width="975" height="1300" loading="lazy">
     </div>
     <div class="col b">
-      <img src="img/pl-counter.webp" alt="The long lavender counter inside SIN" width="844" height="1500" loading="lazy">
-      <img src="img/pl-terrace.webp" alt="Guests with a small dog on the terrace" width="980" height="1300" loading="lazy">
+      <img src="img/pl-counter.webp" srcset="img/pl-counter-720.webp 720w, img/pl-counter.webp 844w" sizes="(max-width: 860px) 92vw, 640px" alt="The long lavender counter inside SIN" width="844" height="1500" loading="lazy">
+      <img src="img/pl-terrace.webp" srcset="img/pl-terrace-720.webp 720w, img/pl-terrace.webp 980w" sizes="(max-width: 860px) 92vw, 640px" alt="Guests with a small dog on the terrace" width="980" height="1300" loading="lazy">
     </div>
   </div>
 </section>
@@ -230,7 +246,7 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
         <a class="hl" href="https://www.instagram.com/sin.chisinau/" target="_blank" rel="noopener">Instagram</a>
       </p>
     </div>
-    <figure class="vpic"><img src="img/v-facade.webp" alt="The SIN entrance with the logo on the wall and an olive tree by the door" width="1400" height="1268" loading="lazy"><figcaption>Look for the halo by the door.</figcaption></figure>
+    <figure class="vpic"><img src="img/v-facade.webp" srcset="img/v-facade-720.webp 720w, img/v-facade.webp 1400w" sizes="(max-width: 860px) 92vw, 640px" alt="The SIN entrance with the logo on the wall and an olive tree by the door" width="1400" height="1268" loading="lazy"><figcaption>Look for the halo by the door.</figcaption></figure>
   </div>
 </section>
 
@@ -250,10 +266,10 @@ try{if(sessionStorage.getItem('sinIntro'))h.classList.add('seen');else h.classLi
 
 <div class="hc" aria-hidden="true"><svg viewBox="0 0 120 26"><ellipse cx="60" cy="13" rx="54" ry="9"/></svg></div>
 
-<script src="i18n.js?v=4"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-<script src="main.js?v=8" defer></script>
+<script src="i18n.js?v=5"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="main.js?v=10" defer></script>
 </body>
 </html>
