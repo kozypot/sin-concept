@@ -9,6 +9,9 @@
   --ease:cubic-bezier(.22,.61,.36,1);
   --abar:0px;
 }
+/* SIN is light only: "only light" opts out of Chrome's auto-dark; Samsung Internet skips its forced dark mode for sites that have a prefers-color-scheme block */
+:root{color-scheme:only light}
+@media (prefers-color-scheme:dark){html{background:var(--cream)}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--cream)}
 html.lenis{scroll-behavior:auto}
